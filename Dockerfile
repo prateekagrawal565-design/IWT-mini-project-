@@ -3,8 +3,10 @@ FROM php:8.2-apache
 # Install MySQLi extension for PHP
 RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli
 
-# Enable Apache mod_rewrite
-RUN a2enmod rewrite
+# Enable Apache mod_rewrite and ensure only mpm_prefork is enabled (fixes AH00534)
+RUN a2dismod mpm_event mpm_worker || true \
+    && rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* \
+    && a2enmod mpm_prefork rewrite
 
 # Copy application files into Apache web root
 COPY . /var/www/html/

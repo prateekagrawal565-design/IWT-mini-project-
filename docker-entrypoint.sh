@@ -6,6 +6,10 @@ PORT="${PORT:-80}"
 printf 'Listen %s\n' "${PORT}" > /etc/apache2/ports.conf
 sed -i -E "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
+# Ensure only mpm_prefork is loaded (fixes AH00534 on Railway)
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+a2enmod mpm_prefork >/dev/null 2>&1 || true
+
 # Keep storage writable in case a volume is mounted
 mkdir -p /var/www/html/storage/invoices
 chown -R www-data:www-data /var/www/html/storage || true
