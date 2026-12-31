@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+storage/invoices/invoice_*.txt
+!storage/invoices/invoice_MG-2026-0001.txt

@@ -1,0 +1,2 @@
+[2026-12-31 10:00:00] Portal initialized with sample products in INR
+[2026-12-31 10:05:12] Seeded sample invoice invoice_MG-2026-0001.txt

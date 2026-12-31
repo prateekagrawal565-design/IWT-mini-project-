@@ -1,0 +1,26 @@
+========================================================
+            MOBIGEAR - TAX INVOICE (RECEIPT)
+========================================================
+Order ID     : MG-2026-0001
+Order Date   : 2026-12-31 10:05:12
+Status       : Delivered
+Payment Mode : UPI
+--------------------------------------------------------
+CUSTOMER & SHIPPING DETAILS
+Name         : Prateek Sharma
+Phone        : 9876543210
+Address      : 42, MG Road, Near Central Mall
+City/Pincode : Pune - 411001
+--------------------------------------------------------
+Item                            Qty     Price      Total
+--------------------------------------------------------
+MagSafe Clear Protective Case     1    Rs.799     Rs.799
+Braided USB-C Fast Charge Cab     1    Rs.399     Rs.399
+--------------------------------------------------------
+Subtotal:                                    Rs.1,198.00
+Shipping Fee:                                       FREE
+GST (18% incl./approx.):                       Rs.182.75
+========================================================
+GRAND TOTAL (INR):                           Rs.1,198.00
+========================================================
+Thank you for shopping with MobiGear!
