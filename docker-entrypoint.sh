@@ -1,10 +1,10 @@
 #!/bin/sh
 set -e
 
-# Listen on Railway's assigned $PORT (defaults to 80 locally)
+# Listen on Railway's assigned $PORT (idempotent across container restarts!)
 PORT="${PORT:-80}"
-sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/000-default.conf
+printf 'Listen %s\n' "${PORT}" > /etc/apache2/ports.conf
+sed -i -E "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
 # Keep storage writable in case a volume is mounted
 mkdir -p /var/www/html/storage/invoices
